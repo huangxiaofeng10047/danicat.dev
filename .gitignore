@@ -39,3 +39,4 @@ __pycache__/
 
 # Private deployment scripts
 cmd/chibi-dani/deploy.sh
+.workbuddy/*
