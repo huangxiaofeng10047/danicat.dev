@@ -38,7 +38,7 @@ url: {{ .Permalink }}
 
 {{- if or (eq .Section "events") (eq .Section "talks") }}
 {{- $allEvents := slice }}
-{{- range .Site.Data.talks.talks }}
+{{- range hugo.Data.talks.talks }}
   {{- if .date }}
     {{- $allEvents = $allEvents | append . }}
   {{- end }}
@@ -72,8 +72,8 @@ url: {{ .Permalink }}
 {{ end }}
 
 {{- else if eq .Section "videos" }}
-{{- $channel := .Site.Data.videos.channel }}
-{{- $sortedVideos := sort .Site.Data.videos.videos "date" "desc" }}
+{{- $channel := hugo.Data.videos.channel }}
+{{- $sortedVideos := sort hugo.Data.videos.videos "date" "desc" }}
 
 ## YouTube Channel: [{{ $channel.handle }}]({{ $channel.url }})
 

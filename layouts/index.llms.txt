@@ -1,4 +1,4 @@
-{{- $author := .Site.Data.identity.author -}}
+{{- $author := hugo.Data.identity.author -}}
 # {{ .Site.Title | plainify | htmlUnescape }} — {{ $author.name | default "Daniela Petruzalek" }}
 
 > {{ .Site.Params.Author.headline | default "Hands-on software engineering, AI agents, and cloud architecture" | plainify | htmlUnescape }} — {{ .Site.Params.Author.bio | default "Senior Developer Relations Engineer at Google" | plainify | htmlUnescape }}
@@ -71,12 +71,12 @@
 {{- end }}
 
 ## Videos & Screencasts
-{{- range .Site.Data.videos.videos }}
+{{- range hugo.Data.videos.videos }}
 - **{{ .title | plainify | htmlUnescape }}** ({{ .date }}{{ with .duration }} · {{ . }}{{ end }}{{ with (.event | default .channelName) }} · {{ . }}{{ end }} · Video: {{ .url }}){{ with .summary }}: {{ . | replaceRE "\\s+" " " | plainify | htmlUnescape | truncate 180 | htmlUnescape }}{{ end }}
 {{- end }}
 
 ## Talks & Conference Events
-{{- range .Site.Data.talks.talks }}
+{{- range hugo.Data.talks.talks }}
 - **{{ .title | plainify | htmlUnescape }}** — {{ .event | plainify | htmlUnescape }} ({{ .date }}{{ with .location }}, {{ . }}{{ end }}){{ with .recording }} · Recording: {{ . }}{{ end }}{{ with .slides }} · Slides: {{ . }}{{ end }}{{ with .codelab }} · Codelab: {{ . }}{{ end }}
 {{- end }}
 {{- $optionalPages := slice }}

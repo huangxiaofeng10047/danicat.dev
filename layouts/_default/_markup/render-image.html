@@ -71,7 +71,7 @@
   {{- else if $resource -}}
     {{- $isSVG := eq $resource.MediaType.SubType "svg" -}}
     {{- $isGIF := eq $resource.MediaType.SubType "gif" -}}
-    {{- $shouldOptimize := and (not $disableImageOptimizationMD) (not $isSVG) (not $isGIF) -}}
+    {{- $shouldOptimize := and (not $disableImageOptimizationMD) (not $isSVG) (not $isGIF) (gt $resource.Width 0) -}}
     {{- if $shouldOptimize -}}
       {{- template "RenderImageResponsive" (dict "imgObj" $resource "alt" $altText) -}}
     {{- else -}}

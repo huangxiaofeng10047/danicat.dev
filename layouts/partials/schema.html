@@ -1,4 +1,4 @@
-{{- $identity := site.Data.identity -}}
+{{- $identity := hugo.Data.identity -}}
 {{- $author := $identity.author -}}
 {{- $publisher := $identity.publisher -}}
 {{- $website := $identity.website -}}
@@ -137,7 +137,7 @@
         }
       ]
     }
-    {{- $talks := site.Data.talks.talks -}}
+    {{- $talks := hugo.Data.talks.talks -}}
     {{- range $talks -}}
       {{- if and .date .event .title -}}
         {{- $tTitle := .title -}}
@@ -278,7 +278,7 @@
         }
       ]
     }
-    {{- range site.Data.videos.videos -}}
+    {{- range hugo.Data.videos.videos -}}
       {{- $vUrl := .url -}}
       {{- $vEmbed := $vUrl -}}
       {{- if strings.Contains $vUrl "watch?v=" -}}

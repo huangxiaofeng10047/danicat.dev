@@ -1,7 +1,7 @@
 {{ $now := now.Format "2006-01-02" }}
 {{ $upcomingEvents := slice }}
 
-{{ range .Site.Data.talks.talks }}
+{{ range hugo.Data.talks.talks }}
     {{ if and .date (ge .date $now) }}
         {{ $upcomingEvents = $upcomingEvents | append . }}
     {{ end }}

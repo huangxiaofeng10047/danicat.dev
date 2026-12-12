@@ -1,8 +1,8 @@
 {{ define "main" }}
 {{ .Scratch.Set "scope" "list" }}
 
-{{ $channel := .Site.Data.videos.channel }}
-{{ $allVideos := .Site.Data.videos.videos }}
+{{ $channel := hugo.Data.videos.channel }}
+{{ $allVideos := hugo.Data.videos.videos }}
 {{ $sortedVideos := sort $allVideos "date" "desc" }}
 {{ $langPrefix := "" }}
 {{ if ne .Site.Language.Lang "en" }}

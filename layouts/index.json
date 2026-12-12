@@ -22,7 +22,7 @@
     {{- $items = $items | append $entry -}}
   {{- end -}}
 {{- end -}}
-{{- range .Site.Data.videos.videos -}}
+{{- range hugo.Data.videos.videos -}}
   {{- $items = $items | append (dict
     "title" (.title | plainify | htmlUnescape)
     "permalink" .url
@@ -36,7 +36,7 @@
     "summary" ((.summary | default "") | plainify | htmlUnescape | replaceRE "\\s+" " ")
   ) -}}
 {{- end -}}
-{{- range .Site.Data.talks.talks -}}
+{{- range hugo.Data.talks.talks -}}
   {{- $primaryUrl := .recording | default (.slides | default (.codelab | default (.materials | default (.source_code | default (.url | default ("events/" | absLangURL)))))) -}}
   {{- $items = $items | append (dict
     "title" (.title | plainify | htmlUnescape)

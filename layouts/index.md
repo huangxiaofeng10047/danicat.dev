@@ -1,4 +1,4 @@
-{{- $author := .Site.Data.identity.author -}}
+{{- $author := hugo.Data.identity.author -}}
 {{- $summary := (.Site.Params.description | default .Site.Params.Author.headline) | plainify | htmlUnescape -}}
 ---
 title: {{ .Site.Title | plainify | htmlUnescape | jsonify }}
@@ -49,7 +49,7 @@ url: {{ .Permalink }}
 
 {{- $now := now.Format "2006-01-02" -}}
 {{- $upcomingEvents := slice -}}
-{{- range .Site.Data.talks.talks }}
+{{- range hugo.Data.talks.talks }}
   {{- if and .date (ge .date $now) }}
     {{- $upcomingEvents = $upcomingEvents | append . }}
   {{- end }}

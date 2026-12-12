@@ -40,7 +40,7 @@
 {{/* Custom Logic for Talks */}}
 {{ $currentTerm := .Data.Term }}
 {{ $taxonomy := .Data.Plural }}
-{{ $talks := .Site.Data.talks.talks }}
+{{ $talks := hugo.Data.talks.talks }}
 {{ $matchedTalks := slice }}
 
 {{ range $talks }}

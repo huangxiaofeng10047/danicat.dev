@@ -23,7 +23,7 @@
 
 {{/* Collect valid dated events */}}
 {{ $allEvents := slice }}
-{{ range .Site.Data.talks.talks }}
+{{ range hugo.Data.talks.talks }}
   {{ if .date }}
     {{ $allEvents = $allEvents | append . }}
   {{ end }}
