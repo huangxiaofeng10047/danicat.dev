@@ -1,0 +1,59 @@
+{{- $siteId := .site_id | default "default" -}}
+{{- $hasImage := ne (.image | default "") "" -}}
+<article
+  class="article-link--related webring-related-card relative min-h-full min-w-full overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600">
+  <div class="flex-none relative overflow-hidden thumbnail_card_related webring-cover webring-cover--{{ $siteId }}">
+    <div class="webring-cover-fallback not-prose" aria-hidden="true">
+      <span class="webring-cover-domain">{{ .domain }}</span>
+      {{ with .author }}
+        <span class="webring-cover-author">{{ . }}</span>
+      {{ end }}
+    </div>
+    {{ if $hasImage }}
+      <img
+        src="{{ .image }}"
+        alt=""
+        role="presentation"
+        loading="lazy"
+        decoding="async"
+        onerror="this.remove()"
+        class="not-prose webring-cover-img absolute inset-0 w-full h-full object-cover">
+    {{ end }}
+    <span class="webring-corner-pill not-prose" aria-hidden="true">
+      <span class="webring-source-dot"></span>
+      <span>{{ .domain }}</span>
+      <span class="webring-corner-arrow">&#8599;</span>
+    </span>
+  </div>
+  <div class="p-4">
+    <header>
+      <a
+        href="{{ .url }}"
+        target="_blank"
+        rel="external noopener"
+        referrerpolicy="unsafe-url"
+        class="not-prose before:absolute before:inset-0 decoration-primary-500 dark:text-neutral text-xl font-bold text-neutral-800 hover:underline hover:underline-offset-2">
+        <h2 class="line-clamp-4">
+          {{ .title }}
+          <span class="cursor-default align-top text-xs text-neutral-400 dark:text-neutral-500" aria-hidden="true">&#8599;</span>
+        </h2>
+      </a>
+    </header>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400 mt-1 flex flex-wrap items-center gap-x-1.5">
+      {{ with .author }}
+        <span>{{ . }}</span>
+      {{ end }}
+      {{ if and .author .date }}
+        <span class="text-primary-500" aria-hidden="true">&middot;</span>
+      {{ end }}
+      {{ with .date }}
+        <time datetime="{{ . }}">{{ time.AsTime . | time.Format ":date_long" }}</time>
+      {{ end }}
+    </div>
+    {{ with .summary }}
+      <div class="article-link__summary webring-card-summary prose dark:prose-invert mt-1 line-clamp-3">
+        {{ . | plainify }}
+      </div>
+    {{ end }}
+  </div>
+</article>
